@@ -175,7 +175,7 @@ protections = {
         "GitHub-hosted attachments",
         "for the requested comparison",
         "Never commit validation screenshots",
-        "Reviewed task-scoped commits may be pushed normally to the existing task branch without separate user approval",
+        "Reviewed task-scoped commits may be pushed normally to the task\u0027s own non-default branch, including its first remote push, without separate user approval",
         "unless the user has restricted publishing",
         "Verify the intended remote and branch and the commits to be pushed first",
         "do not include unrelated commits",
