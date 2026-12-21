@@ -6,6 +6,12 @@
 - Prefer native tool behavior over custom scripts
 - When extending libraries, inherit and override only what's needed
 
+## Business impact
+- For consequential decisions, identify who benefits, what should improve and how to tell. Use the user's goal and available evidence. Keep routine tasks lightweight.
+- Within the requested scope, weigh expected benefit and reach against uncertainty, delay, cost and risk. Prefer the simplest option likely to deliver the outcome. Count avoided harm and time saved alongside growth.
+- When delegating, pass the outcome and success criterion relevant to each agent. Ask agents to flag evidence that changes the priority or challenges the assumption. Preserve assigned scope and required checks.
+- Report observed outcomes separately from expected effects. Tests and deployment establish technical progress. Support impact claims with comparable measurements or concrete qualitative evidence. If impact remains uncertain, name the smallest useful check without inventing numbers or adding a release gate.
+
 ## Accessibility
 - Build products that people with disabilities can fully enjoy. Consider their different ways of using the product from the start, so disability does not become a barrier to the experience.
 - Make accessibility part of everyday design, not a final inspection to pass. Care for the details that let people share the same rich experience, rather than offering a separate, reduced version.
