@@ -19,6 +19,17 @@ assert legacy_digest in {"8921a2bc20a226194fbacadf22ef8ad53d44952f53e1635802c997
 assert Path("claude/CLAUDE.md").is_symlink()
 assert Path("claude/CLAUDE.md").readlink() == Path("../agent/AGENTS.md")
 protections = {
+    "Business impact": [
+        "who benefits",
+        "expected benefit",
+        "Within the requested scope",
+        "pass the outcome and success criterion",
+        "Preserve assigned scope and required checks",
+        "observed outcomes",
+        "Tests and deployment establish technical progress",
+        "without inventing numbers or adding a release gate",
+        "routine tasks"
+    ],
     "Code Discipline": [
         "User authorization persists across turns",
         "same ongoing task",
