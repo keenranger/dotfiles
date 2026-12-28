@@ -210,12 +210,19 @@ fi
 symlink_home="$test_root/symlink-home"
 mkdir -p "$symlink_home/.config/nvim"
 printf 'original zsh config\n' > "$symlink_home/.zshrc"
+printf 'export LOCAL_SETTING=preserved\n' > "$symlink_home/.zshenv"
 printf 'original nvim config\n' > "$symlink_home/.config/nvim/init.lua"
 DOTFILES_BACKUP_DIR=
 HOME="$symlink_home" create_shell_symlinks
 
 [ -L "$symlink_home/.zshrc" ]
 [ "$(readlink "$symlink_home/.zshrc")" = "$repo_dir/zshrc" ]
+grep -q '^export LOCAL_SETTING=preserved$' "$symlink_home/.zshenv"
+if command -v zsh >/dev/null && [ "$(uname)" = Darwin ]; then
+	env -u NAS_PATH ZDOTDIR="$symlink_home" zsh -c '[[ $NAS_PATH == /Volumes/NAS1 && $LOCAL_SETTING == preserved ]]'
+	NAS_PATH="/tmp/custom path" ZDOTDIR="$symlink_home" zsh -lc '[[ $NAS_PATH == "/tmp/custom path" ]]'
+	NAS_PATH="" ZDOTDIR="$symlink_home" zsh -c '[[ ${NAS_PATH-unset} == "" ]]'
+fi
 [ -L "$symlink_home/.config/nvim" ]
 [ "$(readlink "$symlink_home/.config/nvim")" = "$repo_dir/config/nvim" ]
 grep -q '^original zsh config$' "$DOTFILES_BACKUP_DIR/.zshrc"
@@ -244,6 +251,15 @@ HOME="$symlink_home" create_shell_symlinks
 HOME="$symlink_home" create_claude_symlinks
 backup_count_after=$(find "$DOTFILES_BACKUP_DIR" -mindepth 1 | wc -l | tr -d ' ')
 [ "$backup_count_before" = "$backup_count_after" ]
+[ "$(grep -c 'source .*zshenv' "$symlink_home/.zshenv")" = 1 ]
+
+linked_home="$test_root/linked-home"
+mkdir -p "$linked_home"
+printf 'export OTHER_SETTING=preserved\n' > "$linked_home/local"
+ln -s "$linked_home/local" "$linked_home/.zshenv"
+HOME="$linked_home" install_zshenv
+[ -L "$linked_home/.zshenv" ]
+[ "$(cat "$linked_home/local")" = 'export OTHER_SETTING=preserved' ]
 
 # Existing aliases must be warned about, preserved on rerun, and reversible.
 (
