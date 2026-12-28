@@ -362,10 +362,24 @@ install_codex_pets(){
 	done
 }
 
+install_zshenv(){
+	local target="$HOME/.zshenv" loader
+	if [ -L "$target" ]; then
+		# Never append to the target of a user-managed link.
+		echo "Skipping linked $target. Source $SRCDIR/zshenv there to enable the NAS_PATH default." >&2
+		return 0
+	fi
+	printf -v loader 'if [[ -r %q ]]; then source %q; fi' "$SRCDIR/zshenv" "$SRCDIR/zshenv"
+	if [ ! -e "$target" ] || { [ -f "$target" ] && ! LC_ALL=C grep -Fxq "$loader" "$target"; }; then
+		printf '\n%s\n' "$loader" >> "$target"
+	fi
+}
+
 create_shell_symlinks(){
 	replace_symlink "$SRCDIR/vimrc" "$HOME/.vimrc"
 	replace_symlink "$SRCDIR/tmux.conf" "$HOME/.tmux.conf"
 	replace_symlink "$SRCDIR/zshrc" "$HOME/.zshrc"
+	install_zshenv
 	# Ensure .config directory exists
 	mkdir -p "$HOME/.config"
 	replace_symlink "$SRCDIR/config/starship.toml" "$HOME/.config/starship.toml"

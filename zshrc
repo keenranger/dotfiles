@@ -104,8 +104,6 @@ alias terraform="tofu"
 alias docker=podman
 alias docker-compose="podman compose"
 
-export NAS_PATH="/Volumes/NAS1"
-
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
